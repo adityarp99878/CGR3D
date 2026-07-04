@@ -333,25 +333,34 @@ html, body {
   font-size: 10px; color: var(--text-mute);
   font-family: var(--font-mono);
   margin-top: 6px;
+  padding: 0 8px; /* Alignment fix: pad by half of slider thumb width (16px / 2) */
 }
 
 /* ─── Radio Group ───────────────────────────────────────────────────────────── */
-.radio-group { display: flex; flex-direction: column; gap: 4px; }
+.radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
 .radio-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 7px 10px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px 6px;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s;
-  font-size: 13px;
+  transition: all 0.15s ease;
+  font-size: 12.5px;
   color: var(--text-dim);
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
 }
-.radio-item:hover { background: var(--card-hi); color: var(--text); }
+.radio-item:hover {
+  background: var(--card-hi);
+  color: var(--text);
+  border-color: var(--border-hi);
+}
 .radio-item.active {
   background: rgba(0,229,160,0.08);
   color: var(--accent);
-  border-color: rgba(0,229,160,0.2);
+  border-color: rgba(0,229,160,0.3);
 }
 .radio-item input[type="radio"] { display: none; }
 

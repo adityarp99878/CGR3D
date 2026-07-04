@@ -35,38 +35,6 @@
     <!-- Left Panel -->
     <aside class="sidebar">
 
-      <!-- Sequence Input Card -->
-      <div class="card" id="card-input">
-        <div class="card-header">
-          <span class="card-title">Sequences</span>
-          <span class="seq-count-badge" id="seq-count">0</span>
-        </div>
-
-        <!-- Loaded Sequences List -->
-        <div class="seq-list" id="seq-list">
-          <div class="seq-empty">No sequences yet. Add one below.</div>
-        </div>
-
-        <!-- Add Sequence Form -->
-        <div class="add-form">
-          <input id="seq-name" type="text" class="input" placeholder="Sequence name" value="Seq_1" />
-          <textarea id="seq-input" class="textarea" placeholder="Paste DNA sequence (A/T/G/C) or FASTA..." rows="5"></textarea>
-          <div class="form-row">
-            <button id="btn-add" class="btn btn-accent btn-sm">+ Add</button>
-            <button id="btn-random" class="btn btn-ghost btn-sm">🎲 Random</button>
-            <button id="btn-fasta" class="btn btn-ghost btn-sm">FASTA</button>
-          </div>
-          <!-- Hidden FASTA import area -->
-          <div id="fasta-area" class="fasta-area hidden">
-            <textarea id="fasta-input" class="textarea" placeholder="Paste FASTA text here..." rows="6"></textarea>
-            <div class="form-row">
-              <button id="btn-fasta-import" class="btn btn-accent btn-sm">Import</button>
-              <button id="btn-fasta-cancel" class="btn btn-ghost btn-sm">Cancel</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Settings Card -->
       <div class="card" id="card-settings">
         <div class="card-header">
@@ -100,6 +68,38 @@
               <input type="radio" name="metric" value="pearson" />
               <span>Pearson</span>
             </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sequence Input Card -->
+      <div class="card" id="card-input">
+        <div class="card-header">
+          <span class="card-title">Sequences</span>
+          <span class="seq-count-badge" id="seq-count">0</span>
+        </div>
+
+        <!-- Loaded Sequences List -->
+        <div class="seq-list" id="seq-list">
+          <div class="seq-empty">No sequences yet. Add one below.</div>
+        </div>
+
+        <!-- Add Sequence Form -->
+        <div class="add-form">
+          <input id="seq-name" type="text" class="input" placeholder="Sequence name" value="Seq_1" />
+          <textarea id="seq-input" class="textarea" placeholder="Paste DNA sequence (A/T/G/C) or FASTA..." rows="5"></textarea>
+          <div class="form-row">
+            <button id="btn-add" class="btn btn-accent btn-sm">+ Add</button>
+            <button id="btn-random" class="btn btn-ghost btn-sm">🎲 Random</button>
+            <button id="btn-fasta" class="btn btn-ghost btn-sm">FASTA</button>
+          </div>
+          <!-- Hidden FASTA import area -->
+          <div id="fasta-area" class="fasta-area hidden">
+            <textarea id="fasta-input" class="textarea" placeholder="Paste FASTA text here..." rows="6"></textarea>
+            <div class="form-row">
+              <button id="btn-fasta-import" class="btn btn-accent btn-sm">Import</button>
+              <button id="btn-fasta-cancel" class="btn btn-ghost btn-sm">Cancel</button>
+            </div>
           </div>
         </div>
       </div>
