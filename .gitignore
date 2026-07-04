@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Project-specific outputs & user data
+output/
+data/sample_sequences.fasta.bak
+*.png
+*.csv
+*.svg
+*.pdf
+.gemini/

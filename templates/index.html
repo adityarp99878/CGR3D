@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D CGR — DNA Similarity Analyzer</title>
+  <meta name="description" content="Interactive 3D Chaos Game Representation tool for DNA sequence similarity analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <div>
+          <div class="logo-title">3D CGR Analyzer</div>
+          <div class="logo-sub">DNA Sequence Similarity</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-load-samples" class="btn btn-ghost" title="Load example sequences">Load Samples</button>
+        <button id="btn-run" class="btn btn-primary" disabled>
+          <span class="btn-icon">▶</span> Run Analysis
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="main">
+    <!-- Left Panel -->
+    <aside class="sidebar">
+
+      <!-- Sequence Input Card -->
+      <div class="card" id="card-input">
+        <div class="card-header">
+          <span class="card-title">Sequences</span>
+          <span class="seq-count-badge" id="seq-count">0</span>
+        </div>
+
+        <!-- Loaded Sequences List -->
+        <div class="seq-list" id="seq-list">
+          <div class="seq-empty">No sequences yet. Add one below.</div>
+        </div>
+
+        <!-- Add Sequence Form -->
+        <div class="add-form">
+          <input id="seq-name" type="text" class="input" placeholder="Sequence name" value="Seq_1" />
+          <textarea id="seq-input" class="textarea" placeholder="Paste DNA sequence (A/T/G/C) or FASTA..." rows="5"></textarea>
+          <div class="form-row">
+            <button id="btn-add" class="btn btn-accent btn-sm">+ Add</button>
+            <button id="btn-random" class="btn btn-ghost btn-sm">🎲 Random</button>
+            <button id="btn-fasta" class="btn btn-ghost btn-sm">FASTA</button>
+          </div>
+          <!-- Hidden FASTA import area -->
+          <div id="fasta-area" class="fasta-area hidden">
+            <textarea id="fasta-input" class="textarea" placeholder="Paste FASTA text here..." rows="6"></textarea>
+            <div class="form-row">
+              <button id="btn-fasta-import" class="btn btn-accent btn-sm">Import</button>
+              <button id="btn-fasta-cancel" class="btn btn-ghost btn-sm">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Card -->
+      <div class="card" id="card-settings">
+        <div class="card-header">
+          <span class="card-title">Settings</span>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">K-mer Size <span class="setting-value" id="k-display">6</span></label>
+          <input type="range" id="k-slider" min="3" max="8" value="6" class="slider" />
+          <div class="slider-ticks">
+            <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">Distance Metric</label>
+          <div class="radio-group" id="metric-group">
+            <label class="radio-item active">
+              <input type="radio" name="metric" value="euclidean" checked />
+              <span>Euclidean</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="metric" value="manhattan" />
+              <span>Manhattan</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="metric" value="cosine" />
+              <span>Cosine</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="metric" value="pearson" />
+              <span>Pearson</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Card -->
+      <div class="card" id="card-export">
+        <div class="card-header">
+          <span class="card-title">Export</span>
+        </div>
+        <div class="form-row">
+          <button id="btn-export-csv" class="btn btn-ghost btn-sm" disabled>⤓ CSV Report</button>
+          <button id="btn-export-plot" class="btn btn-ghost btn-sm" disabled>⤓ Plot PNG</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <div class="content">
+
+      <!-- Viz Panel -->
+      <div class="card viz-card">
+        <div class="card-header">
+          <span class="card-title">3D Visualization</span>
+          <span class="viz-meta" id="viz-meta"></span>
+        </div>
+        <div id="plot" class="plot-area"></div>
+        <!-- Welcome overlay -->
+        <div class="plot-overlay" id="plot-overlay">
+          <div class="overlay-icon">⬡</div>
+          <div class="overlay-title">3D Chaos Game Representation</div>
+          <div class="overlay-sub">Add sequences and click <strong>Run Analysis</strong> to visualize</div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div id="results-section" class="results-section hidden">
+
+        <!-- Stats Table -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Sequence Statistics</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="stats-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Length (bp)</th>
+                  <th>GC%</th>
+                  <th>A%</th>
+                  <th>T%</th>
+                  <th>G%</th>
+                  <th>C%</th>
+                </tr>
+              </thead>
+              <tbody id="stats-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Distance Matrix -->
+        <div class="card" id="matrix-card">
+          <div class="card-header">
+            <span class="card-title">Pairwise Distance Matrix</span>
+            <span class="viz-meta" id="matrix-meta"></span>
+          </div>
+          <div class="table-wrap" id="matrix-wrap"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast notifications -->
+  <div id="toast-container"></div>
+
+  <!-- Status bar -->
+  <div class="statusbar" id="statusbar">Ready. Load sequences to begin analysis.</div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
