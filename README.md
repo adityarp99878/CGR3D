@@ -28,12 +28,15 @@ quantitative comparison.
 
 ## Features
 
-- **Interactive 3D CGR Visualization** — rotatable point clouds for each sequence
-- **Pairwise Similarity Matrix** — heatmap of distances between all loaded sequences
+- **Interactive 3D CGR Visualization** — rotatable and zoomable point clouds in a 3D tetrahedral space
+- **Web Dashboard** — modern, responsive Flask web application with dynamic **Plotly.js** 3D plots and heatmaps
+- **Desktop GUI** — lightweight Tkinter + Matplotlib interface for sequence editing and quick local analysis
+- **Pairwise Similarity Matrix** — heatmap of distances between all loaded genomic sequences
 - **Multiple Distance Metrics** — Euclidean, Manhattan, Cosine, Pearson Correlation
-- **Nucleotide Composition Bars** — A/T/G/C breakdown per sequence
-- **FASTA Import** — load standard `.fasta` / `.fa` files
-- **Export** — save figures (PNG/SVG/PDF) and distance matrices (CSV)
+- **Nucleotide Composition Bars** — A/T/G/C frequency breakdown per sequence
+- **FASTA Import** — load standard `.fasta` / `.fa` files or paste text
+- **Sequence Editor** — select any loaded sequence to load its contents back into inputs for editing or re-adding
+- **Export** — save interactive figures (Plotly HTML/PNG/SVG/PDF) and distance matrices (CSV)
 - **CLI Interface** — headless analysis for batch processing
 - **Sample Sequences** — 5 built-in sequences (Human BRCA1, Mouse Brca1, E. coli 16S, Yeast ACT1, Synthetic)
 
@@ -44,11 +47,15 @@ quantitative comparison.
 ```bash
 # 1. Install dependencies
 pip install -r requirements.txt
+pip install flask  # (Optional: required for running the web application)
 
-# 2. Launch GUI
+# 2. Launch Web Application
+python web_app.py
+
+# 3. Launch Desktop GUI
 python app.py
 
-# 3. (Optional) Run CLI analysis
+# 4. (Optional) Run CLI analysis
 python analyze.py
 python analyze.py -f data/sample_sequences.fasta --plot --output ./output
 ```
@@ -57,20 +64,31 @@ python analyze.py -f data/sample_sequences.fasta --plot --output ./output
 
 ---
 
+## Web Application Usage
+
+1. Launch the web server using `python web_app.py`.
+2. Open your browser and navigate to **`http://127.0.0.1:5000`**.
+3. Use the **Settings** card at the top of the sidebar to configure K-mer size and distance metrics (compact 2x2 grid layout).
+4. Click **Load Samples** in the header or use the **Sequences** card to add custom DNA/FASTA sequences.
+5. Click **▶ Run Analysis** to render the interactive Plotly 3D plot and distance matrices.
+6. Hover, rotate, and zoom directly on the 3D canvas. Click on a loaded sequence in the list to reload its name and text back into the form fields for quick editing or re-adding.
+
+---
+
 ## GUI Usage
 
 | Panel | Description |
 |-------|-------------|
-| **Sequences tab** | Add/remove sequences, import FASTA files, generate random sequences |
-| **Settings tab** | Set k-mer size (3–8), distance metric, then click Run Analysis |
-| **Results tab** | Pairwise distance table and per-sequence statistics |
-| **Canvas** | Interactive 3D plots — use the toolbar to rotate, zoom, and save |
+| **Sequences tab** | Add/remove sequences, import FASTA files, generate random sequences, or click **Samples** to re-add the default sample data. Click any list entry to load it back into input fields for editing. |
+| **Settings tab** | Set k-mer size (3–8), select distance metric, then click Run Analysis or view single sequence CGR. |
+| **Results tab** | Pairwise distance table and per-sequence statistics. |
+| **Canvas** | Interactive 3D plots — click and drag directly to rotate; use the toolbar to zoom and save. |
 
 ### Quick Start
 1. Launch `python app.py`
-2. 5 sample sequences are pre-loaded
+2. 5 sample sequences are pre-loaded.
 3. Go to **Settings** → click **▶ Run Analysis**
-4. Rotate the 3D views, inspect the distance matrix
+4. Rotate the 3D views, inspect the distance matrix.
 
 ---
 
@@ -96,10 +114,16 @@ python analyze.py --help
 
 ```
 cgr3d_project/
-├── app.py                  # Main GUI application (Tkinter)
+├── app.py                  # Main Desktop GUI application (Tkinter)
+├── web_app.py              # Flask Web application entry point
 ├── analyze.py              # CLI analysis tool
 ├── requirements.txt
 ├── README.md
+├── templates/
+│   └── index.html          # Web App front-end HTML layout
+├── static/
+│   ├── app.js              # Web App controller & Plotly plotting
+│   └── style.css           # Custom styling (modern dark mode, HSL themes)
 ├── src/
 │   ├── cgr3d.py            # Core CGR algorithm (FCGR, distances, similarity matrix)
 │   ├── sequence_utils.py   # FASTA parser, validators, sample sequences
