@@ -103,8 +103,15 @@ function renderSeqList() {
   seqList.querySelectorAll('.seq-item').forEach(el => {
     el.addEventListener('click', e => {
       if (e.target.classList.contains('seq-item-remove')) return;
-      state.selectedName = el.dataset.name;
+      const name = el.dataset.name;
+      state.selectedName = name;
       renderSeqList();
+
+      // Load name and sequence text into input fields for editing/re-adding
+      if (state.sequences[name]) {
+        seqNameInput.value = name;
+        seqTextarea.value = state.sequences[name];
+      }
     });
   });
   seqList.querySelectorAll('.seq-item-remove').forEach(btn => {

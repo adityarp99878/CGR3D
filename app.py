@@ -163,6 +163,7 @@ class CGR3DApp(tk.Tk):
         btn_row = tk.Frame(parent, bg=C['panel'])
         btn_row.pack(fill='x', padx=8, pady=4)
         self._btn(btn_row, 'Remove', self._remove_seq, C['pink']).pack(side='left', padx=2)
+        self._btn(btn_row, 'Samples', self._load_sample_sequences, C['blue']).pack(side='left', padx=2)
         self._btn(btn_row, 'Clear All', self._clear_seqs, C['muted']).pack(side='left', padx=2)
 
         # Input area
@@ -400,6 +401,11 @@ class CGR3DApp(tk.Tk):
                 f'A:{comp["A"]*100:.1f}%  T:{comp["T"]*100:.1f}%  '
                 f'G:{comp["G"]*100:.1f}%  C:{comp["C"]*100:.1f}%')
         self.seq_info_var.set(info)
+
+        # Load name and sequence text into input fields for editing/re-adding
+        self.name_var.set(name)
+        self.seq_text.delete('1.0', 'end')
+        self.seq_text.insert('1.0', seq)
 
     # ── Analysis ────────────────────────────────────────────────────────────
     def _run_analysis(self):
